@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>WEBVR - Virtual Tour Jombang Tourism</title>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+</head>
+
+<body>
+    <!-- Scripts -->
+    <script src="Scripts/button-component.js"></script>
+
+    <a-scene>
+        <!-- Assets -->
+        <a-assets>
+            <img id="bg" src="./Images/Locations/3anra1.jpg">
+			<img id="arrow" src="./Images/arrow.png">
+        </a-assets>
+
+        <!-- Camera Object -->
+        <a-entity position="0 0 0" rotation="0 70 0">
+            <a-camera id="camera" look-controls="" wasd-controls-enabled="false" camera="active:true" 
+            scale="" visible="">
+
+            <!-- Cursor -->
+            <a-entity id="cursor" cursor="fuse: true; fuseTimeout: 1500" position="0 0 -1" 
+                geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.02"
+                material="color: white; shader: flat"
+
+                animation__fusing="property: geometry.radiusOuter; from: 0.050; to: 0.010; startEvents: fusing; easing: easeInQuad; dur: 1000"
+                animation__fusing2="property: geometry.radiusInner; from: 0.050; to: 0.005; startEvents: fusing; easing: easeInQuad; dur: 1000">
+            </a-entity>
+			
+            </a-camera>
+        </a-entity>
+
+        <!-- Background -->
+        <a-sky src="#bg"></a-sky>
+
+        <!-- Navigasi -->
+        <!-- Ke Pertigaan Wonosalam -->
+		<a-entity id="item001" position="-5 -1.6 -3" rotation="-180 -90 180"> 
+            
+            <a-image class="itemButton" src="#arrow" transparent="true"
+                position="1.5 2 -0.5" rotation="45 -30 -10" 
+                hoverable="color:#db4035"
+                clickable="name:Pertigaan Wonosalam; target_url:p3w.html">
+            </a-image>
+			
+			<a-text font="kelsonsans" width="6" align="center" 
+                value="Pertigaan Wonosalam 1" color="white"
+                position="1.5 2.5 0" rotation="0 -45 0">
+            </a-text>
+
+            <!-- Reference Block, Comment when unused -->
+            <!-- <a-plane color="#FFF" position="0 0 0.01" rotation="0 0 0" width="0.2"></a-plane> -->
+        </a-entity>
+        
+        <!-- Ke Parkir Maqom Gus Dur  -->
+        <a-entity id="item002" position="-11 -1.8 2" rotation="-180 -90 180"> 
+            
+            <a-image class="itemButton" src="#arrow" transparent="true"
+            position="0.2 1.1 0" rotation="0 0 0" 
+            hoverable="color:#db4035"
+            clickable="name:Pertigaan 1 Maqom Gusdur; target_url:p3ra2.html">
+            </a-image>
+			
+			<a-text font="kelsonsans" width="8" align="center" 
+                value="Pertigaan 1 \nParkir Maqom" color="white"
+                position="0.2 2 0" rotation="0 0 0">
+            </a-text>
+
+            <!-- Reference Block, Comment when unused -->
+            <!-- <a-plane color="#FFF" position="0 0 0.01" rotation="0 0 0" width="0.2"></a-plane> -->
+        </a-entity>
+
+    </a-scene>
+
+</body>
+
+</html>

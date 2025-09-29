@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>WEBVR - Virtual Tour Jombang Tourism</title>
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+</head>
+
+<body>
+    <!-- Scripts -->
+    <script src="Scripts/button-component.js"></script>
+
+    <a-scene>
+        <!-- Assets -->
+        <a-assets>
+            <img id="bg" src="./Images/Locations/pmvip.jpg">
+			<img id="arrow" src="./Images/arrow.png">
+        </a-assets>
+
+        <!-- Camera Object -->
+        <a-entity position="0 0 0" rotation="0 90 0">
+            <a-camera id="camera" look-controls="" wasd-controls-enabled="false" camera="active:true" 
+            scale="" visible="">
+
+            <!-- Cursor -->
+            <a-entity id="cursor" cursor="fuse: true; fuseTimeout: 1500" position="0 0 -1" 
+                geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.02"
+                material="color: white; shader: flat"
+
+                    animation__fusing="property: geometry.radiusOuter; from: 0.050; to: 0.010; startEvents: fusing; easing: easeInQuad; dur: 1000"
+                    animation__fusing2="property: geometry.radiusInner; from: 0.050; to: 0.005; startEvents: fusing; easing: easeInQuad; dur: 1000">
+
+                </a-entity>
+            </a-camera>
+        </a-entity>
+
+        <!-- Background -->
+        <a-sky src="#bg"></a-sky>
+
+        <!-- Welcome Text -->
+        <a-entity id= "welcome-text" position="-1 1.6 -0" rotation="0 90 0">
+            <a-text font="kelsonsans" width="3.2" align="center"
+                color="#E6C200"
+                value="Virtual Tour Experience\n Jombang Tourism"
+                position="0 0.7 -1" rotation="0 0 0">
+            </a-text>
+            
+            <!-- Reference Block, Comment when unused -->
+            <!-- <a-plane opacity="0.3" color="#FFF" position="0 0 0" rotation="0 0 0" width="1.6"></a-plane> -->
+            <!-- <a-box></a-box> -->
+        </a-entity>
+
+        <!-- Navigasi -->
+        <!-- Ke Halaman Masjid Lama -->
+        <a-entity id="item001" position="-5.5 0 0" rotation="-90 90 0"> 
+            <a-image class="itemButton" src="#arrow" transparent="true"  
+                hoverable="color:#db4035" 
+                position="-1 -0 0.1" rotation="0 0 0"
+                clickable="name:Masjid Lama; target_url:ml1.html"
+                scale="" visible="">
+            </a-image>
+
+            <a-text font="kelsonsans" width="7" align="center"
+                color="#E6C200" 
+                value="Ikuti Panah\nUntuk Melanjutkan"
+                position="-1.2 2.5 0.2" rotation="70 0 0">
+            </a-text>
+            
+            <!-- Reference Block, Comment when unused -->
+            <!-- <a-plane opacity="0.3" color="#FFF" position="0 0 0.1" rotation="0 0 0" width="1.6"></a-plane> -->
+            <!-- <a-box></a-box> -->
+        </a-entity>
+        
+    </a-scene>
+
+</body>
+
+</html>
